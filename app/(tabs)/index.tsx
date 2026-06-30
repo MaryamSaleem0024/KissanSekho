@@ -1,98 +1,153 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+import { useApp } from '@/context/AppContext';
+import { useThemeColor } from '@/hooks/use-theme-color';
+import { CROPS } from '@/constants/cropData';
+import { Radius, Spacing } from '@/constants/theme';
 
-export default function HomeScreen() {
+export default function DashboardScreen() {
+  const { t, language, email } = useApp();
+  const primary = useThemeColor({}, 'primary');
+  const surface = useThemeColor({}, 'surface');
+  const surfaceAlt = useThemeColor({}, 'surfaceAlt');
+  const border = useThemeColor({}, 'border');
+  const textMuted = useThemeColor({}, 'textMuted');
+  const accent = useThemeColor({}, 'accent');
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <View style={styles.flex}>
+      <ScreenHeader narrationText={t.dashboard.narration} />
+      <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false}>
+        <View>
+          <ThemedText style={[styles.greeting, { color: textMuted }]}>
+            {t.dashboard.greeting}
+          </ThemedText>
+          <ThemedText type="title">{t.dashboard.welcomeBack}</ThemedText>
+          {email ? (
+            <ThemedText style={[styles.email, { color: textMuted }]}>{email}</ThemedText>
+          ) : null}
+        </View>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+        <View style={[styles.hero, { backgroundColor: primary }]}>
+          <MaterialCommunityIcons name="sprout" size={40} color="#fff" />
+          <View style={styles.heroText}>
+            <ThemedText style={styles.heroTitle}>{t.appName}</ThemedText>
+            <ThemedText style={styles.heroSub}>{t.appTagline}</ThemedText>
+          </View>
+        </View>
+
+        <View style={styles.row}>
+          <Pressable
+            style={[styles.actionCard, { backgroundColor: surface, borderColor: border }]}
+            onPress={() => router.push('/crop/wheat')}
+          >
+            <MaterialCommunityIcons name="school" size={28} color={primary} />
+            <ThemedText style={styles.actionLabel}>{t.dashboard.learn}</ThemedText>
+          </Pressable>
+          <Pressable
+            style={[styles.actionCard, { backgroundColor: surface, borderColor: border }]}
+            onPress={() => router.push('/(tabs)/chatbot')}
+          >
+            <MaterialCommunityIcons name="robot" size={28} color={accent} />
+            <ThemedText style={styles.actionLabel}>{t.dashboard.askAI}</ThemedText>
+          </Pressable>
+        </View>
+
+        <ThemedText type="subtitle" style={styles.sectionTitle}>
+          {t.dashboard.yourCrops}
         </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <View style={styles.crops}>
+          {CROPS.map((crop) => (
+            <Pressable
+              key={crop.id}
+              style={[styles.cropCard, { backgroundColor: surfaceAlt, borderColor: border }]}
+              onPress={() => router.push(`/crop/${crop.id}`)}
+            >
+              <MaterialCommunityIcons name={crop.icon} size={30} color={primary} />
+              <ThemedText style={styles.cropName}>
+                {language === 'en' ? crop.en : crop.ur}
+              </ThemedText>
+            </Pressable>
+          ))}
+        </View>
+      </ScrollView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  flex: { flex: 1 },
+  body: {
+    paddingHorizontal: Spacing.lg,
+    paddingBottom: Spacing.xxl,
+    gap: Spacing.lg,
+  },
+  greeting: {
+    fontSize: 14,
+    marginTop: Spacing.sm,
+  },
+  email: {
+    fontSize: 13,
+    marginTop: 2,
+  },
+  hero: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: Spacing.md,
+    padding: Spacing.lg,
+    borderRadius: Radius.lg,
+    marginTop: Spacing.md,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  heroText: { flex: 1 },
+  heroTitle: {
+    color: '#fff',
+    fontSize: 20,
+    fontWeight: '700',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  heroSub: {
+    color: '#E8F5E9',
+    fontSize: 13,
+    marginTop: 2,
+  },
+  row: {
+    flexDirection: 'row',
+    gap: Spacing.md,
+  },
+  actionCard: {
+    flex: 1,
+    alignItems: 'center',
+    gap: Spacing.sm,
+    padding: Spacing.lg,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+  },
+  actionLabel: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  sectionTitle: {
+    marginTop: Spacing.sm,
+  },
+  crops: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.md,
+  },
+  cropCard: {
+    width: '47%',
+    flexGrow: 1,
+    alignItems: 'center',
+    gap: Spacing.sm,
+    padding: Spacing.lg,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+  },
+  cropName: {
+    fontSize: 15,
+    fontWeight: '600',
   },
 });

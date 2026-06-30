@@ -1,41 +1,60 @@
-/**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
- */
-
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+/**
+ * Kissan Sekho — brand theme.
+ * Palette: agricultural green + wheat gold accent on warm paper background.
+ * Designed for a Gen-Z farmer audience: high contrast, earthy, trustworthy.
+ */
+
+const brandGreen = '#2E7D32';
+const brandGreenDark = '#1B5E20';
+const brandGold = '#E0A526';
+const brandGoldSoft = '#F4B740';
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
-    tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
-    tabIconSelected: tintColorLight,
+    text: '#1F2A1D',
+    textMuted: '#5F6B5A',
+    background: '#FAF8F2',
+    surface: '#FFFFFF',
+    surfaceAlt: '#F1EDE2',
+    primary: brandGreen,
+    primaryDark: brandGreenDark,
+    accent: brandGold,
+    accentSoft: brandGoldSoft,
+    border: '#E2DCCB',
+    error: '#C62828',
+    success: '#2E7D32',
+    tint: brandGreen,
+    icon: '#5F6B5A',
+    tabIconDefault: '#5F6B5A',
+    tabIconSelected: brandGreen,
   },
   dark: {
     text: '#ECEDEE',
-    background: '#151718',
-    tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
-    tabIconSelected: tintColorDark,
+    textMuted: '#A9B0A4',
+    background: '#121610',
+    surface: '#1C2218',
+    surfaceAlt: '#222A1C',
+    primary: brandGoldSoft,
+    primaryDark: brandGreen,
+    accent: brandGold,
+    accentSoft: brandGoldSoft,
+    border: '#2E3626',
+    error: '#EF5350',
+    success: '#81C784',
+    tint: brandGoldSoft,
+    icon: '#A9B0A4',
+    tabIconDefault: '#A9B0A4',
+    tabIconSelected: brandGoldSoft,
   },
 };
 
 export const Fonts = Platform.select({
   ios: {
-    /** iOS `UIFontDescriptorSystemDesignDefault` */
     sans: 'system-ui',
-    /** iOS `UIFontDescriptorSystemDesignSerif` */
     serif: 'ui-serif',
-    /** iOS `UIFontDescriptorSystemDesignRounded` */
     rounded: 'ui-rounded',
-    /** iOS `UIFontDescriptorSystemDesignMonospaced` */
     mono: 'ui-monospace',
   },
   default: {
@@ -51,3 +70,20 @@ export const Fonts = Platform.select({
     mono: "SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
   },
 });
+
+export const Radius = {
+  sm: 8,
+  md: 14,
+  lg: 20,
+  xl: 28,
+  pill: 999,
+};
+
+export const Spacing = {
+  xs: 4,
+  sm: 8,
+  md: 16,
+  lg: 24,
+  xl: 32,
+  xxl: 48,
+};
